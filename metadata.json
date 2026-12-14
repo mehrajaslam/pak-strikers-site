@@ -1,0 +1,6 @@
+{
+  "name": "Tidewell",
+  "description": "Tides in Motion — a coastal motion studio scroll story.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

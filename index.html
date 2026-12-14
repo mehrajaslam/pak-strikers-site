@@ -1,0 +1,2718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PAK &amp; World Strikers — Taekwondo Academy</title>
+    <meta name="description" content="PAK &amp; World Strikers Taekwondo Academy — discipline, color belts, and champions in motion." />
+    <meta property="og:title" content="PAK &amp; World Strikers — Taekwondo Academy" />
+    <meta property="og:description" content="PAK &amp; World Strikers Taekwondo Academy — discipline, color belts, and champions in motion." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+      }
+
+      :root {
+        --bg: #F1ECEA;
+        --ink: #1F2430;
+        --muted: #938B90;
+        --dark: #12141B;
+        --sky1: #C0C9D9;
+        --sky2: #EFCEBE;
+        --peach: #DDAD95;
+        --lavender: #B0AEC6;
+        --harbour: #7DA3BB;
+        --sand: #EBC9AE;
+        --rose: #BF9FA5;
+        --slate: #4C6165;
+        --ice: #BAD9E6;
+        --sub-grey: #5B5A62;
+        --sky-grey: #8D8893;
+        --manifesto-grey: #6E7180;
+        --cta-hover: #2E3546;
+
+        --u: 1px;
+        --n: 1px;
+        --hfs: 92px;
+        --ic: 57px;
+        --pfs: 46px;
+        --sfs: 60px;
+        --mfs: 72px;
+        --camw: 273px;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-weight: 500;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        color: inherit;
+      }
+
+      /* Fixed Nav */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        height: calc(86 * var(--n));
+        padding: 0 calc(40 * var(--n));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .nav > * {
+        pointer-events: auto;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(10 * var(--n));
+        color: var(--ink);
+        flex-shrink: 0;
+        opacity: 0;
+        transition: color 0.3s ease;
+      }
+
+      .logo svg {
+        width: calc(44 * var(--n));
+        height: calc(44 * var(--n));
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .logo-wordmark {
+        font-size: calc(15 * var(--n));
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 479px) {
+        .logo-wordmark {
+          display: none;
+        }
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: calc(28 * var(--n));
+        font-size: calc(15 * var(--n));
+        font-weight: 400;
+        letter-spacing: -0.005em;
+        color: var(--muted);
+      }
+
+      @media (max-width: 819px) {
+        .nav-links {
+          display: none;
+        }
+      }
+
+      .nav-link {
+        white-space: nowrap;
+        flex-shrink: 0;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: color 0.25s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link.is-current {
+        color: var(--ink);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(8 * var(--n));
+        height: calc(42 * var(--n));
+        padding: 0 calc(16 * var(--n)) 0 calc(20 * var(--n));
+        border-radius: calc(12 * var(--n));
+        background: var(--ink);
+        color: var(--bg);
+        font-size: calc(15 * var(--n));
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        clip-path: inset(0 0 0 100% round calc(12 * var(--n)));
+        transition: background-color 0.2s ease, color 0.25s ease;
+      }
+
+      .nav-cta:hover {
+        background: var(--cta-hover);
+      }
+
+      .nav-cta svg,
+      .process-cta svg {
+        width: calc(16 * var(--n));
+        height: calc(16 * var(--n));
+        display: block;
+        flex-shrink: 0;
+      }
+
+      body.dark-nav .logo {
+        color: #FFFFFF;
+      }
+
+      body.dark-nav .nav-links {
+        color: #8C8F9A;
+      }
+
+      body.dark-nav .nav-link:hover,
+      body.dark-nav .nav-link.is-current {
+        color: #FFFFFF;
+      }
+
+      body.dark-nav .nav-cta {
+        background: #FFFFFF;
+        color: var(--ink);
+      }
+
+      body.dark-nav .nav-cta:hover {
+        background: #E8E5E3;
+      }
+
+      /* Story Section */
+      #story {
+        position: relative;
+        height: 1600vh;
+        background: var(--bg);
+      }
+
+      /* Hero */
+      .hero {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        z-index: 9;
+        pointer-events: none;
+      }
+
+      .headline {
+        position: absolute;
+        top: 41%;
+        left: 0;
+        width: 100%;
+        height: 0;
+        font-size: var(--hfs);
+        font-weight: 560;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .word-row {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        white-space: nowrap;
+        transform: translate3d(-50%, -50%, 0);
+        will-change: transform;
+      }
+
+      .h-ch {
+        display: inline-block;
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+        vertical-align: baseline;
+      }
+
+      .icon-layer {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .px-icon {
+        position: absolute;
+        left: 0;
+        top: calc(var(--ic) * -0.5);
+        width: var(--ic);
+        height: var(--ic);
+        opacity: 0;
+        transform-origin: center center;
+        will-change: transform, opacity, filter;
+      }
+
+      .px-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Hero Coaches */
+      .hero-coaches {
+        position: absolute;
+        left: 50%;
+        top: max(49%, calc(41% + var(--hfs) * 0.72));
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: min(calc(10 * var(--n)), 2vh);
+        pointer-events: auto;
+        will-change: opacity, transform;
+      }
+
+      .hero-coaches-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: min(calc(12 * var(--n)), 2.5vw);
+      }
+
+      .coach-card {
+        width: min(calc(64 * var(--n)), 14vh);
+        height: min(calc(64 * var(--n)), 14vh);
+        min-width: 34px;
+        min-height: 34px;
+        border-radius: calc(14 * var(--n));
+        background-color: #FFFFFF;
+        box-shadow: 0 6px 18px rgba(31, 36, 48, 0.12),
+                    inset 0 0 0 1px rgba(31, 36, 48, 0.08);
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(12px) scale(0.92);
+        transition: box-shadow 0.25s ease;
+        will-change: transform, opacity;
+      }
+
+      .coach-card:hover {
+        box-shadow: 0 10px 24px rgba(31, 36, 48, 0.18),
+                    inset 0 0 0 1px rgba(31, 36, 48, 0.16);
+      }
+
+      .coach-photo {
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+      }
+
+      .hero-coaches-label {
+        font-size: max(11px, calc(13 * var(--n)));
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--muted);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(6px);
+        will-change: transform, opacity;
+      }
+
+      /* Hero Corner Academy Logos */
+      .hero-corners {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        will-change: opacity;
+      }
+
+      .hero-corner-logo {
+        position: absolute;
+        top: calc(96 * var(--n));
+        width: min(calc(76 * var(--n)), 13vh);
+        height: min(calc(76 * var(--n)), 13vh);
+        border-radius: 50%;
+        overflow: hidden;
+        background: #0B101B;
+        box-shadow: 0 8px 24px rgba(31, 36, 48, 0.16),
+                    inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+        opacity: 0;
+        transform: scale(0.86);
+        will-change: transform, opacity;
+      }
+
+      .hero-corner-left {
+        left: calc(40 * var(--n));
+      }
+
+      .hero-corner-right {
+        right: calc(40 * var(--n));
+      }
+
+      html.is-mobile .hero-corner-logo {
+        top: calc(82 * var(--n));
+        width: min(calc(58 * var(--n)), 14vw);
+        height: min(calc(58 * var(--n)), 14vw);
+      }
+
+      html.is-mobile .hero-corner-left {
+        left: 16px;
+      }
+
+      html.is-mobile .hero-corner-right {
+        right: 16px;
+      }
+
+      .corner-logo-img {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        max-width: none;
+        height: auto;
+        display: block;
+      }
+
+      /* Paper plane */
+      .plane {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(62 * var(--u));
+        height: calc(62 * var(--u));
+        margin-left: calc(-31 * var(--u));
+        margin-top: calc(-31 * var(--u));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+
+      .plane-sprite {
+        width: 100%;
+        aspect-ratio: 0.297 / 0.203;
+        background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=1200&q=85');
+        background-size: 336.700337% 492.610837%;
+        background-position: 84.495021% 76.913425%;
+        background-repeat: no-repeat;
+      }
+
+      /* Pinned Stage */
+      .stage {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      /* Process & Taekwondo Color Belts block */
+      .process {
+        position: absolute;
+        top: max(13%, calc(92 * var(--n)));
+        left: 0;
+        right: 0;
+        z-index: 4;
+        padding: 0 16px;
+        text-align: center;
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      html.is-mobile .process {
+        top: max(11%, calc(72 * var(--n)));
+      }
+
+      .process-h {
+        margin: 0;
+        font-size: var(--pfs);
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .process-line {
+        display: block;
+      }
+
+      .p-word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(0.35em);
+        filter: blur(6px);
+        will-change: transform, opacity, filter;
+      }
+
+      .p-word.is-muted {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .p-chip {
+        width: 1.05em;
+        height: 0.92em;
+        border-radius: 0.16em;
+        vertical-align: -0.12em;
+        margin: 0 0.14em;
+        box-shadow: 0 0.06em 0.18em rgba(31, 36, 48, 0.18);
+        background-image: url('/assets/aistudio/world_strikers_910pg_f5bddfa8.jpg');
+        background-size: cover;
+        background-position: 50% 55%;
+        background-repeat: no-repeat;
+      }
+
+      .process-sub {
+        margin: 0;
+        margin-top: calc(var(--pfs) * 0.3);
+        font-size: calc(var(--pfs) * 0.27);
+        font-weight: 400;
+        color: var(--sub-grey);
+        opacity: 0;
+        transform: translateY(8px);
+        will-change: transform, opacity;
+        max-width: 52ch;
+      }
+
+      /* Color Belts of Taekwondo Strip */
+      .belt-strip {
+        margin-top: calc(var(--pfs) * 0.34);
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: calc(8 * var(--n));
+        width: min(100%, calc(720 * var(--n)));
+        opacity: 0;
+        transform: translateY(10px);
+        will-change: transform, opacity;
+      }
+
+      @media (max-width: 520px) {
+        .belt-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 6px;
+          max-width: 340px;
+        }
+      }
+
+      .belt-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(5 * var(--n));
+        padding: calc(8 * var(--n)) calc(10 * var(--n));
+        border-radius: calc(10 * var(--n));
+        background: rgba(255, 255, 255, 0.56);
+        border: 1px solid rgba(31, 36, 48, 0.09);
+        text-align: left;
+        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .belt-card:hover,
+      .belt-card.is-active {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: rgba(31, 36, 48, 0.28);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(31, 36, 48, 0.08);
+      }
+
+      .belt-bar {
+        position: relative;
+        width: 100%;
+        height: calc(10 * var(--n));
+        min-height: 8px;
+        border-radius: 3px;
+        background: var(--belt-color, #FFFFFF);
+        border: 1px solid var(--belt-border, rgba(31, 36, 48, 0.14));
+        overflow: hidden;
+      }
+
+      .belt-bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 12%;
+        width: 10%;
+        background: var(--belt-stripe, rgba(31, 36, 48, 0.22));
+      }
+
+      .belt-name {
+        font-size: calc(12 * var(--n));
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      .belt-kup {
+        font-size: calc(10 * var(--n));
+        font-weight: 400;
+        color: var(--sub-grey);
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 520px) {
+        .belt-card {
+          padding: 6px 8px;
+          border-radius: 8px;
+          gap: 4px;
+        }
+        .belt-name {
+          font-size: 11px;
+        }
+        .belt-kup {
+          font-size: 9.5px;
+        }
+      }
+
+      .process-cta {
+        margin-top: calc(var(--pfs) * 0.34);
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--pfs) * 0.14);
+        height: calc(var(--pfs) * 0.64);
+        font-size: calc(var(--pfs) * 0.25);
+        font-weight: 500;
+        padding: 0 calc(var(--pfs) * 0.28) 0 calc(var(--pfs) * 0.32);
+        border-radius: calc(var(--pfs) * 0.2);
+        background: var(--ink);
+        color: var(--bg);
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: background-color 0.2s ease;
+        will-change: transform, opacity;
+      }
+
+      .process-cta svg {
+        width: calc(var(--pfs) * 0.28);
+        height: calc(var(--pfs) * 0.28);
+      }
+
+      .process-cta:hover {
+        background: var(--cta-hover);
+      }
+
+      /* Cards layer */
+      .cards {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        --cw: 218;
+      }
+
+      .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(var(--cw) * 1px);
+        height: calc(var(--cw) * 1.32px);
+        border-radius: calc(var(--cw) * 0.075px);
+        margin-left: calc(var(--cw) * -0.5px);
+        margin-top: calc(var(--cw) * -0.66px);
+        box-shadow: 0 calc(var(--cw) * 0.03px) calc(var(--cw) * 0.09px) rgba(31, 36, 48, 0.16),
+                    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        will-change: transform, opacity;
+      }
+
+      /* Sky panel */
+      .sky {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        overflow: hidden;
+        visibility: hidden;
+        pointer-events: none;
+        clip-path: inset(28% 41.5% 52% 41.5% round 14px);
+      }
+
+      .sky-plate {
+        position: absolute;
+        inset: -4%;
+        background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png&w=2400&q=85');
+        background-size: cover;
+        background-position: center;
+        will-change: transform;
+      }
+
+      .sky-video {
+        position: absolute;
+        left: -4%;
+        top: -4%;
+        width: 108%;
+        height: 108%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+        will-change: transform, opacity;
+      }
+
+      .sky-video.is-playing {
+        opacity: 0.78;
+      }
+
+      .camera {
+        position: absolute;
+        left: 50%;
+        top: 51%;
+        width: var(--camw);
+        aspect-ratio: 1.094;
+        transform-origin: 54% 31%;
+        background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png&w=1400&q=85');
+        background-size: 136.798906% 149.700599%;
+        background-position: 55.018587% 42.469880%;
+        background-repeat: no-repeat;
+        filter: drop-shadow(0 calc(var(--camw) * 0.12) calc(var(--camw) * 0.08) rgba(60, 52, 70, 0.22));
+        will-change: transform;
+      }
+
+      .sky-words {
+        position: absolute;
+        font-size: var(--sfs);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: var(--ink);
+        z-index: 2;
+      }
+
+      .sky-words-tl {
+        left: calc(40 * var(--n));
+        top: calc(104 * var(--n));
+      }
+
+      .sky-words-br {
+        right: calc(40 * var(--n));
+        bottom: calc(46 * var(--n));
+        text-align: right;
+      }
+
+      html.is-mobile .sky-words-tl {
+        left: 16px;
+        top: 84px;
+      }
+
+      html.is-mobile .sky-words-br {
+        right: 16px;
+        bottom: 28px;
+      }
+
+      .s-word {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(0.3em);
+        filter: blur(6px);
+        will-change: transform, opacity, filter;
+      }
+
+      .s-word.is-grey {
+        color: var(--sky-grey);
+      }
+
+      /* Blackout */
+      .blackout {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        background: var(--dark);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* Manifesto */
+      #manifesto {
+        position: relative;
+        height: 950vh;
+        background: var(--dark);
+      }
+
+      .m-stage {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+      }
+
+      .m-track {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: calc(var(--mfs) * 0.32);
+        white-space: nowrap;
+        font-size: var(--mfs);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: #FFFFFF;
+        transform: translate3d(6vw, -50%, 0);
+        will-change: transform;
+      }
+
+      .m-word {
+        display: inline-block;
+        flex-shrink: 0;
+      }
+
+      .m-word.is-grey {
+        color: var(--manifesto-grey);
+      }
+
+      .m-char {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(0.55em) rotate(14deg);
+        transform-origin: left bottom;
+        transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+                    opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+      }
+
+      .m-word.is-revealed .m-char {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+
+      .m-intro {
+        position: relative;
+        font-size: 0.72em;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 0.26em;
+        flex-shrink: 0;
+      }
+
+      .m-intro-row {
+        display: flex;
+        align-items: baseline;
+        gap: 0.3em;
+      }
+
+      .m-pop {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        opacity: 0;
+        transform: scale(0) rotate(-14deg);
+        transition: transform 0.5s cubic-bezier(0.34, 1.38, 0.64, 1) 120ms,
+                    opacity 0.28s ease 120ms;
+      }
+
+      .m-pop.is-revealed {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rot, 0deg));
+      }
+
+      .m-label-sm {
+        font-size: calc(var(--mfs) * 0.24);
+        padding: 0.3em 0.6em;
+        border-radius: 0.16em;
+        color: var(--ink);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.35);
+      }
+
+      .m-label-lg {
+        position: relative;
+        font-size: calc(var(--mfs) * 0.42);
+        padding: 0.28em 0.62em 0.3em;
+        border-radius: 0.16em;
+        color: var(--ink);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.35);
+      }
+
+      .m-intro .m-label-sm {
+        position: absolute;
+        z-index: 2;
+      }
+
+      .m-stack {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.08em;
+        flex-shrink: 0;
+      }
+
+      .m-dot {
+        position: absolute;
+        top: 0.22em;
+        right: 0.22em;
+        width: 0.2em;
+        height: 0.2em;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+
+      .m-sparkle {
+        width: 0.34em;
+        height: 0.34em;
+        color: #F4E3D3;
+      }
+
+      .m-sparkle svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* 3D Trinket Sprites */
+      .m-conch {
+        background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85');
+        background-size: 311.526480% 332.225914%;
+        background-position: 16.053019% 17.310443%;
+        background-repeat: no-repeat;
+        aspect-ratio: 0.321 / 0.301;
+      }
+
+      .m-pearl {
+        background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85');
+        background-size: 420.168067% 411.522634%;
+        background-position: 82.020997% 20.079260%;
+        background-repeat: no-repeat;
+        aspect-ratio: 0.238 / 0.243;
+      }
+
+      .m-capsule {
+        background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png&w=700&q=85');
+        background-size: 308.641975% 729.927007%;
+        background-position: 13.905325% 76.013905%;
+        background-repeat: no-repeat;
+        aspect-ratio: 0.324 / 0.137;
+      }
+
+      .m-spacer {
+        width: 30vw;
+        height: 1px;
+        flex-shrink: 0;
+      }
+
+      /* Layers of Taekwondo Poster Section */
+      #layers {
+        position: relative;
+        background: var(--dark);
+        color: #FFFFFF;
+        padding: clamp(56px, 9vh, 112px) clamp(16px, 5vw, 64px) clamp(72px, 10vh, 120px);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .layers-wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(28px, 4.5vw, 60px);
+        align-items: center;
+      }
+
+      @media (max-width: 859px) {
+        .layers-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .layers-poster-frame {
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0B101B;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      }
+
+      .layers-poster-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .layers-info {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .layers-kicker {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--sand);
+        letter-spacing: -0.01em;
+      }
+
+      .layers-title {
+        margin: 0;
+        font-size: clamp(28px, 3.6vw, 46px);
+        font-weight: 560;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+
+      .layers-lead {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.55;
+        color: #9A9DA8;
+        max-width: 54ch;
+      }
+
+      .layers-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .layer-row {
+        display: grid;
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: left;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .layer-row:hover,
+      .layer-row.is-active {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(235, 201, 174, 0.35);
+      }
+
+      .layer-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--layer-accent, #EBC9AE);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .layer-main {
+        min-width: 0;
+      }
+
+      .layer-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #FFFFFF;
+        line-height: 1.25;
+      }
+
+      .layer-desc {
+        font-size: 12.5px;
+        color: #9A9DA8;
+        line-height: 1.35;
+      }
+
+      .layer-tag {
+        font-size: 11.5px;
+        color: var(--sand);
+        white-space: nowrap;
+      }
+
+      @media (max-width: 479px) {
+        .layer-row {
+          grid-template-columns: 26px minmax(0, 1fr);
+        }
+        .layer-tag {
+          display: none;
+        }
+      }
+
+      .layers-schedule {
+        margin-top: 6px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(235, 201, 174, 0.08);
+        border: 1px solid rgba(235, 201, 174, 0.22);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+      }
+
+      .schedule-time {
+        font-size: 14px;
+        font-weight: 600;
+        color: #FFFFFF;
+      }
+
+      .schedule-meta {
+        font-size: 12.5px;
+        color: #C7C9D3;
+      }
+
+      .layers-footer {
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: #8C8F9A;
+      }
+
+      .back-top-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+      }
+
+      .back-top-btn:hover {
+        background: #E8E5E3;
+      }
+
+      /* Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        #story {
+          height: auto;
+        }
+        .hero {
+          position: relative;
+          height: 85vh;
+        }
+        .coach-card, .hero-coaches-label, .hero-corner-logo {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .stage {
+          position: relative;
+          height: auto;
+          overflow: visible;
+          padding-bottom: 6vh;
+        }
+        .process {
+          position: relative;
+          top: auto;
+          opacity: 1 !important;
+          visibility: visible !important;
+          padding: 8vh 16px 4vh;
+        }
+        .p-word, .process-sub, .belt-strip, .process-cta {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+        .cards {
+          position: relative;
+          height: calc(var(--cw) * 2.2px);
+          margin: 2vh 0 6vh;
+        }
+        .sky {
+          position: relative;
+          height: 85vh;
+          visibility: visible !important;
+          clip-path: none !important;
+        }
+        .s-word {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+        .blackout {
+          display: none;
+        }
+        #manifesto {
+          height: auto;
+        }
+        .m-stage {
+          position: relative;
+          height: auto;
+          padding: 12vh 6vw;
+        }
+        .m-track {
+          position: relative;
+          top: auto;
+          left: auto;
+          transform: none !important;
+          flex-wrap: wrap;
+          white-space: normal;
+          row-gap: 0.45em;
+        }
+        .m-intro {
+          margin: 1.4em 0.4em 1.2em 0;
+        }
+        .m-char, .m-pop {
+          opacity: 1 !important;
+          transition: none !important;
+        }
+        .m-char {
+          transform: none !important;
+        }
+        .m-pop {
+          transform: scale(1) rotate(var(--rot, 0deg)) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#story" class="logo" id="logoLink" aria-label="PAK and World Strikers home">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="12.5" r="8.5" fill="currentColor" />
+          <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor" />
+          <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+        </svg>
+        <span class="logo-wordmark">PAK &amp; World Strikers</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#top" class="nav-link is-current" data-jump="home">Home</a>
+        <a href="#belts" class="nav-link" data-jump="process">Color Belts</a>
+        <a href="#gallery" class="nav-link" data-jump="product">Gallery</a>
+        <a href="#manifesto" class="nav-link" data-jump="manifesto">Manifesto</a>
+        <a href="#layers" class="nav-link" data-jump="layers">Layers &amp; Schedule</a>
+      </div>
+
+      <button type="button" class="nav-cta" id="navCta">
+        <span>View Gallery</span>
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </nav>
+
+    <section id="story">
+      <header class="hero" id="hero">
+        <div class="hero-corners" id="heroCorners">
+          <div class="hero-corner-logo hero-corner-left" id="cornerLogoLeft">
+            <img
+              class="corner-logo-img"
+              src="/assets/aistudio/WhatsApp_Image_2026-12-14_at_1.09.10_PM_0334b8fc.jpeg"
+              alt="World Strikers TKD Academy emblem"
+              style="width: 641%; transform: translate(-9.35%, -6.55%);"
+            />
+          </div>
+          <div class="hero-corner-logo hero-corner-right" id="cornerLogoRight">
+            <img
+              class="corner-logo-img"
+              src="/assets/aistudio/WhatsApp_Image_2026-12-14_at_1.09.10_PM_0334b8fc.jpeg"
+              alt="PAK Strikers Tae Kwon Do Club emblem"
+              style="width: 641%; transform: translate(-90.7%, -6.55%);"
+            />
+          </div>
+        </div>
+        <div class="headline" id="headline" role="heading" aria-level="1" aria-label="PAK and World Strikers">
+          <div class="word-row" id="wordRow" aria-hidden="true"></div>
+          <div class="icon-layer" id="iconLayer" aria-hidden="true"></div>
+        </div>
+        <div class="hero-coaches" id="heroCoaches" aria-label="Academy Coaches">
+          <div class="hero-coaches-row">
+            <div class="coach-card">
+              <div class="coach-photo" role="img" aria-label="PAK and World Strikers Head Coach" style="background-image: url('/assets/aistudio/Screenshot_2026-10-04_173135_6d4d87f5.png'); background-size: cover; background-position: 50% 22%;"></div>
+            </div>
+            <div class="coach-card">
+              <div class="coach-photo" role="img" aria-label="PAK and World Strikers Senior Coach" style="background-image: url('/assets/aistudio/Screenshot_2026-09-23_090802_884b4500.png'); background-size: cover; background-position: 48% 20%;"></div>
+            </div>
+            <div class="coach-card">
+              <div class="coach-photo" role="img" aria-label="PAK and World Strikers Technical Coach" style="background-image: url('/assets/aistudio/Screenshot_2026-11-26_185548_a321c07e.png'); background-size: 240% auto; background-position: 96.3% 15%;"></div>
+            </div>
+            <div class="coach-card">
+              <div class="coach-photo" role="img" aria-label="World Strikers TKD Academy Alkhobar Coach" style="background-image: url('/assets/aistudio/image_374d2641.png'); background-size: cover; background-position: 50% 18%;"></div>
+            </div>
+          </div>
+          <span class="hero-coaches-label" id="heroCoachesLabel">Academy Coaches · PAK &amp; World Strikers</span>
+        </div>
+        <div class="plane" id="plane" aria-hidden="true">
+          <div class="plane-sprite"></div>
+        </div>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="process" id="process">
+          <h2 class="process-h" aria-label="From white to black earned through every belt">
+            <span class="process-line" aria-hidden="true">
+              <span class="p-word is-muted">From</span>
+              <span class="p-word">white</span>
+              <span class="p-word p-chip"></span>
+              <span class="p-word is-muted">to</span>
+              <span class="p-word">black</span>
+            </span>
+            <span class="process-line" aria-hidden="true">
+              <span class="p-word">earned</span>
+              <span class="p-word is-muted">through</span>
+              <span class="p-word">every</span>
+              <span class="p-word">belt</span>
+            </span>
+          </h2>
+          <p class="process-sub" id="processSub">Color belts of Taekwondo — PAK &amp; World Strikers ranking progression.</p>
+
+          <div class="belt-strip" id="beltStrip" role="list" aria-label="Taekwondo color belts progression">
+            <button type="button" class="belt-card is-active" role="listitem" data-desc="White Belt (10th–9th Kup) — Innocence and a clean slate at the start of training.">
+              <span class="belt-bar" style="--belt-color: #FFFFFF; --belt-border: rgba(31,36,48,0.2); --belt-stripe: rgba(31,36,48,0.16);"></span>
+              <span class="belt-name">White</span>
+              <span class="belt-kup">10th–9th Kup</span>
+            </button>
+            <button type="button" class="belt-card" role="listitem" data-desc="Yellow Belt (8th–7th Kup) — Earth where the seed of Taekwondo takes root.">
+              <span class="belt-bar" style="--belt-color: #E9C14B; --belt-border: rgba(180,138,20,0.35); --belt-stripe: #2F855A;"></span>
+              <span class="belt-name">Yellow</span>
+              <span class="belt-kup">8th–7th Kup</span>
+            </button>
+            <button type="button" class="belt-card" role="listitem" data-desc="Green Belt (6th–5th Kup) — Growth as kicks, blocks, and stances take strength.">
+              <span class="belt-bar" style="--belt-color: #2F855A; --belt-border: rgba(25,85,55,0.3); --belt-stripe: #2B6CB0;"></span>
+              <span class="belt-name">Green</span>
+              <span class="belt-kup">6th–5th Kup</span>
+            </button>
+            <button type="button" class="belt-card" role="listitem" data-desc="Blue Belt (4th–3rd Kup) — Skyward ambition, speed, and aerial kick precision.">
+              <span class="belt-bar" style="--belt-color: #2B6CB0; --belt-border: rgba(25,65,120,0.3); --belt-stripe: #C53030;"></span>
+              <span class="belt-name">Blue</span>
+              <span class="belt-kup">4th–3rd Kup</span>
+            </button>
+            <button type="button" class="belt-card" role="listitem" data-desc="Red Belt (2nd–1st Kup) — Danger and power tempered by self-control.">
+              <span class="belt-bar" style="--belt-color: #C53030; --belt-border: rgba(140,25,25,0.3); --belt-stripe: #1F2430;"></span>
+              <span class="belt-name">Red</span>
+              <span class="belt-kup">2nd–1st Kup</span>
+            </button>
+            <button type="button" class="belt-card" role="listitem" data-desc="Black Belt (1st Dan+) — Maturity, discipline, and true mastery in motion.">
+              <span class="belt-bar" style="--belt-color: #1F2430; --belt-border: #1F2430; --belt-stripe: #E9C14B;"></span>
+              <span class="belt-name">Black</span>
+              <span class="belt-kup">1st Dan+</span>
+            </button>
+          </div>
+
+          <button type="button" class="process-cta" id="processCta">
+            <span>View Striker Wheel</span>
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cards" id="cards"></div>
+
+        <div class="sky" id="sky">
+          <div class="sky-plate" id="skyPlate"></div>
+          <video class="sky-video" id="skyVideo" muted loop playsinline preload="auto"></video>
+          <div class="camera" id="camera"></div>
+          <div class="sky-words sky-words-tl" id="skyWordsTl" aria-label="Not just kicks">
+            <span class="s-word is-grey" data-delay="0">Not</span>
+            <span class="s-word is-grey" data-delay="0.12">just</span>
+            <span class="s-word" data-delay="0.24">kicks</span>
+          </div>
+          <div class="sky-words sky-words-br" id="skyWordsBr" aria-label="Real champions in motion">
+            <span class="s-word is-grey" data-delay="0.45">Real</span>
+            <span class="s-word" data-delay="0.57">champions</span>
+            <span class="s-word is-grey" data-delay="0.69">in</span>
+            <span class="s-word" data-delay="0.81">motion</span>
+          </div>
+        </div>
+
+        <div class="blackout" id="blackout"></div>
+      </div>
+    </section>
+
+    <section id="manifesto">
+      <div class="m-stage">
+        <div class="m-track" id="mTrack"></div>
+      </div>
+    </section>
+
+    <section id="layers" aria-label="The Layers of Taekwondo and Class Schedule">
+      <div class="layers-wrap">
+        <div class="layers-poster-frame">
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-12-14_at_1.09.10_PM_0334b8fc.jpeg"
+            alt="The Layers of Taekwondo — From First Step to Mastery at PAK &amp; World Strikers TKD Academy Alkhobar"
+          />
+        </div>
+        <div class="layers-info">
+          <span class="layers-kicker">PAK &amp; World Strikers TKD Academy · Alkhobar</span>
+          <h2 class="layers-title">The Layers of Taekwondo</h2>
+          <p class="layers-lead">
+            From first step to mastery — six structured tiers developing stance, power, poomsae flow, kyorugi control, leadership, and lifelong spirit.
+          </p>
+          <div class="layers-list">
+            <div class="layer-row">
+              <span class="layer-num" style="--layer-accent: #F4F1EE;">1</span>
+              <div class="layer-main">
+                <div class="layer-name">Layer 1 · White Belt</div>
+                <div class="layer-desc">Basics, Stance, Respect, Discipline</div>
+              </div>
+              <span class="layer-tag">Foundation</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-num" style="--layer-accent: #E9C14B;">2</span>
+              <div class="layer-main">
+                <div class="layer-name">Layer 2 · Yellow / Green Belt</div>
+                <div class="layer-desc">Kicks, Blocks, Balance</div>
+              </div>
+              <span class="layer-tag">Growth</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-num" style="--layer-accent: #4D88D6;">3</span>
+              <div class="layer-main">
+                <div class="layer-name">Layer 3 · Blue / Red Belt</div>
+                <div class="layer-desc">Poomsae, Power, Speed</div>
+              </div>
+              <span class="layer-tag">Forms &amp; Flow</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-num" style="--layer-accent: #D64545;">4</span>
+              <div class="layer-main">
+                <div class="layer-name">Layer 4 · Red-Black / Black Belt</div>
+                <div class="layer-desc">Kyorugi Sparring, Technique, Control</div>
+              </div>
+              <span class="layer-tag">Precision</span>
+            </div>
+            <div class="layer-row">
+              <span class="layer-num" style="--layer-accent: #C9CBD4;">5</span>
+              <div class="layer-main">
+                <div class="layer-name">Layer 5 · Dan Black Belt</div>
+                <div class="layer-desc">Mastery, Teaching, Leadership</div>
+              </div>
+              <span class="layer-tag">Mentoring</span>
+            </div>
+            <div class="layer-row is-active">
+              <span class="layer-num" style="--layer-accent: #EBC9AE;">6</span>
+              <div class="layer-main">
+                <div class="layer-name">Layer 6 · Master</div>
+                <div class="layer-desc">Mind, Spirit, Legacy</div>
+              </div>
+              <span class="layer-tag">Focus &amp; Wisdom</span>
+            </div>
+          </div>
+
+          <div class="layers-schedule">
+            <div>
+              <div class="schedule-time">Classes: Sun – Tue · 6:30 PM – 8:30 PM</div>
+              <div class="schedule-meta">Respect · Discipline · Perseverance · The Five Tenets of Taekwondo</div>
+            </div>
+          </div>
+
+          <div class="layers-footer">
+            <span>PAK &amp; World Strikers TKD Academy · Alkhobar</span>
+            <button type="button" class="back-top-btn" id="backTopBtn">Back to Top</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // ---------- Utilities & Easing ----------
+        const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const eOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+        const eInOut = (t) => {
+          t = clamp(t, 0, 1);
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+        const eBackOut = (t, s = 1.15) => {
+          t = clamp(t, 0, 1);
+          const u = t - 1;
+          return 1 + (s + 1) * u * u * u + s * u * u;
+        };
+
+        // Cubic-bezier solver for (.25, .75, .2, 1)
+        function makeBezier(p1x, p1y, p2x, p2y) {
+          const cx = 3 * p1x;
+          const bx = 3 * (p2x - p1x) - cx;
+          const ax = 1 - cx - bx;
+          const cy = 3 * p1y;
+          const by = 3 * (p2y - p1y) - cy;
+          const ay = 1 - cy - by;
+          const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+          const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+          const derivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+          return (x) => {
+            if (x <= 0) return 0;
+            if (x >= 1) return 1;
+            let u = x;
+            for (let i = 0; i < 6; i++) {
+              const err = sampleX(u) - x;
+              if (Math.abs(err) < 1e-5) break;
+              const d = derivX(u);
+              if (Math.abs(d) < 1e-6) break;
+              u -= err / d;
+            }
+            return sampleY(clamp(u, 0, 1));
+          };
+        }
+        const eGlide = makeBezier(0.25, 0.75, 0.2, 1);
+
+        // ---------- Assets ----------
+        const PREFIX = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+        const SKY_VIDEO_URL = PREFIX + 'hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4';
+
+        // Attached PAK & World Strikers Taekwondo photos
+        const PHOTO_1_MEDAL = '/assets/aistudio/world_strikers_1_c061e231.jpg';
+        const PHOTO_2_KICKS = '/assets/aistudio/world_strikers_2_4ad0db63.jpg';
+        const PHOTO_3_LINE = '/assets/aistudio/world_strikers_3_95d94d2c.jpg';
+        const PHOTO_4_HIGH = '/assets/aistudio/world_strikers_4jpg_2f90c0a4.jpg';
+        const PHOTO_5_TEST = '/assets/aistudio/world_strikers_5jpg_ec456115.jpg';
+        const PHOTO_6_GREEN = '/assets/aistudio/world_strikers_111jpg_85259b37.jpg';
+        const PHOTO_7_SPLITS = '/assets/aistudio/world_strikers_910pg_f5bddfa8.jpg';
+
+        // ---------- Reduced Motion & Layout Metrics ----------
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let reducedMotion = reducedMotionQuery.matches;
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+        let mobile = false;
+        let u = 1;
+        let n = 1;
+        let hfs = 92;
+        let ic = 57;
+        let pfs = 46;
+        let sfs = 60;
+        let mfs = 72;
+        let camw = 273;
+        let cw = 218;
+        let navH = 86;
+
+        const root = document.documentElement;
+        const cardsEl = document.getElementById('cards');
+
+        function computeMetrics() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          mobile = W < 820 && W < H * 1.1;
+          root.classList.toggle('is-mobile', mobile);
+
+          u = Math.min(W / 1440, H / 800);
+          n = mobile ? Math.min(1, W / 560) : clamp(W / 1440, 0.62, 1.25);
+          hfs = mobile ? Math.min(W * 0.082, H * 0.075) : Math.min(W * 0.064, H * 0.12);
+          ic = hfs * 0.62;
+          pfs = mobile ? Math.min(W * 0.078, 36) : Math.min(W * 0.032, H * 0.058);
+          sfs = mobile ? Math.min(W * 0.09, 44) : Math.min(W * 0.042, H * 0.078);
+          mfs = mobile ? Math.min(W * 0.11, H * 0.075) : Math.min(W * 0.05, H * 0.1);
+          camw = mobile ? Math.min(W * 0.62, H * 0.34) : Math.min(W * 0.19, H * 0.36);
+          cw = mobile ? Math.min(W * 0.30, H * 0.2) : Math.min(W / 1440, H / 780) * 218;
+          navH = 86 * n;
+
+          root.style.setProperty('--u', `${u}px`);
+          root.style.setProperty('--n', `${n}px`);
+          root.style.setProperty('--hfs', `${hfs}px`);
+          root.style.setProperty('--ic', `${ic}px`);
+          root.style.setProperty('--pfs', `${pfs}px`);
+          root.style.setProperty('--sfs', `${sfs}px`);
+          root.style.setProperty('--mfs', `${mfs}px`);
+          root.style.setProperty('--camw', `${camw}px`);
+          cardsEl.style.setProperty('--cw', cw.toFixed(3));
+        }
+
+        // ---------- Build Pixel Icons & Headline ----------
+        const PIXEL_PALETTE = {
+          k: '#1F2430',
+          b: '#7DA3BB',
+          w: '#FFFFFF',
+          p: '#DDAD95',
+          r: '#C53030',
+          y: '#E9C14B',
+          g: '#2F855A'
+        };
+
+        const PIXEL_ICONS = [
+          // 0: paper plane (lands from flight)
+          [
+            '........k',
+            '......kkb',
+            '....kkwkb',
+            '..kkwwkb.',
+            'kkwwwkbb.',
+            '..kkkbb..',
+            '....kb...',
+            '....k....',
+            '.........'
+          ],
+          // 1: dobok uniform
+          [
+            '..kk.kk..',
+            '.kwwkwwk.',
+            'kwwrkrwwk',
+            'kwwwkwwwk',
+            '.kwwkwwk.',
+            '.kbbbbbk.',
+            '.kwwwwwk.',
+            '.kww.wwk.',
+            '.kkk.kkk.'
+          ],
+          // 2: black & gold belt knot
+          [
+            '.........',
+            '.kkkkkkk.',
+            'kkyykyykk',
+            'kkykkkykk',
+            '.kkyyykk.',
+            '..kkykk..',
+            '.kky.ykk.',
+            'kky...ykk',
+            '.k.....k.'
+          ],
+          // 3: target kick pad
+          [
+            '..kkkkk..',
+            '.krrrrrk.',
+            'krwwwwwrk',
+            'krwkkkwk.',
+            'krwwwwwrk',
+            '.krrrrrk.',
+            '..kkkkk..',
+            '....k....',
+            '...kkk...'
+          ],
+          // 4: high kick silhouette
+          [
+            '....kk...',
+            '...kwwk..',
+            '...kwwk.k',
+            '.kkkkwwkk',
+            'kwwwkkrrk',
+            '..kk.k...',
+            '..k..k...',
+            '.kk..k...',
+            '.........'
+          ],
+          // 5: champion medal
+          [
+            '.bb...rr.',
+            '..bb.rr..',
+            '...k.k...',
+            '..kyyyk..',
+            '.kyywykk.',
+            '.kyyyyyk.',
+            '..kyyyk..',
+            '...kkk...',
+            '.........'
+          ],
+          // 6: golden trophy
+          [
+            '.kkkkkkk.',
+            'kkyyyyykk',
+            'k.yyyyy.k',
+            '.kkyyykk.',
+            '...kyk...',
+            '...kyk...',
+            '..kkykk..',
+            '.kkkkkkk.',
+            '.........'
+          ]
+        ];
+
+        function createPixelSvg(grid) {
+          const rects = [];
+          for (let r = 0; r < 9; r++) {
+            const row = grid[r];
+            for (let c = 0; c < 9; c++) {
+              const ch = row[c];
+              if (ch !== '.' && PIXEL_PALETTE[ch]) {
+                rects.push(
+                  `<rect x="${c}" y="${r}" width="1.02" height="1.02" fill="${PIXEL_PALETTE[ch]}" />`
+                );
+              }
+            }
+          }
+          return `<svg viewBox="0 0 9 9" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${rects.join('')}</svg>`;
+        }
+
+        const HEADLINE_TEXT = 'PAK & World Strikers';
+        const wordRowEl = document.getElementById('wordRow');
+        const iconLayerEl = document.getElementById('iconLayer');
+
+        const charSpans = [];
+        for (let i = 0; i < HEADLINE_TEXT.length; i++) {
+          const span = document.createElement('span');
+          span.className = 'h-ch';
+          span.textContent = HEADLINE_TEXT[i] === ' ' ? '\u00A0' : HEADLINE_TEXT[i];
+          wordRowEl.appendChild(span);
+          charSpans.push(span);
+        }
+
+        const iconEls = [];
+        for (let i = 0; i < PIXEL_ICONS.length; i++) {
+          const div = document.createElement('div');
+          div.className = 'px-icon';
+          div.innerHTML = createPixelSvg(PIXEL_ICONS[i]);
+          iconLayerEl.appendChild(div);
+          iconEls.push(div);
+        }
+
+        // Measure cumulative character widths
+        let cumW = new Array(HEADLINE_TEXT.length + 1).fill(0);
+        function measureHeadlineChars() {
+          if (!charSpans.length) return;
+          for (let i = 0; i < charSpans.length; i++) {
+            cumW[i] = charSpans[i].offsetLeft;
+          }
+          const last = charSpans[charSpans.length - 1];
+          cumW[HEADLINE_TEXT.length] = last.offsetLeft + last.offsetWidth;
+        }
+
+        // Icon-to-letter morph schedule
+        let totalNonSpace = 0;
+        for (let i = 0; i < HEADLINE_TEXT.length; i++) {
+          if (HEADLINE_TEXT[i] !== ' ') totalNonSpace++;
+        }
+
+        const MORPH_STEP = 0.17;
+        const iconsAfterStep = [];
+        const iconConsumeStep = new Array(7).fill(HEADLINE_TEXT.length - 1);
+        let prevIcons = 7;
+        for (let s = 0; s < HEADLINE_TEXT.length; s++) {
+          let lettersLeft = 0;
+          for (let k = s + 1; k < HEADLINE_TEXT.length; k++) {
+            if (HEADLINE_TEXT[k] !== ' ') lettersLeft++;
+          }
+          const left = Math.ceil((7 * lettersLeft) / totalNonSpace);
+          iconsAfterStep.push(left);
+          if (left < prevIcons) {
+            for (let idx = 7 - prevIcons; idx < 7 - left; idx++) {
+              iconConsumeStep[idx] = s;
+            }
+          }
+          prevIcons = left;
+        }
+
+        function computeGroupLayout(shownCount, iconsLeft) {
+          const revealedW = cumW[shownCount] || 0;
+          const ig = 0.2 * ic;
+          const gapTextIcon = shownCount > 0 && iconsLeft > 0 ? 1.6 * ig : 0;
+          const iconsW = iconsLeft > 0 ? iconsLeft * ic + (iconsLeft - 1) * ig : 0;
+          const groupW = revealedW + gapTextIcon + iconsW;
+          const groupLeft = -groupW / 2;
+          const firstActive = 7 - iconsLeft;
+          const iconsStart = groupLeft + revealedW + gapTextIcon;
+          return { groupLeft, iconsStart, firstActive, stepX: ic + ig };
+        }
+
+        // ---------- Build 12 Cards (with all 7 attached photos) ----------
+        const CARD_SPECS = [
+          { img: PHOTO_4_HIGH, pos: '45% 45%' },   // 0 (hero fan)
+          { img: PHOTO_6_GREEN, pos: '50% 35%' },  // 1 (hero fan)
+          { img: PHOTO_1_MEDAL, pos: '50% 35%' },  // 2 (hero fan)
+          { img: PHOTO_2_KICKS, pos: '50% 45%' },  // 3 (hero fan)
+          { img: PHOTO_3_LINE, pos: '50% 45%' },   // 4 (hero fan)
+          { img: PHOTO_5_TEST, pos: '50% 45%' },   // 5 (hero fan)
+          { img: PHOTO_7_SPLITS, pos: '50% 55%' }, // 6 (joins wheel - 7th photo)
+          { img: PHOTO_4_HIGH, pos: '20% 45%' },   // 7
+          { img: PHOTO_2_KICKS, pos: '75% 40%' },  // 8
+          { img: PHOTO_6_GREEN, pos: '68% 35%' },  // 9
+          { img: PHOTO_3_LINE, pos: '35% 45%' },   // 10
+          { img: PHOTO_1_MEDAL, pos: '48% 32%' }   // 11
+        ];
+
+        const cardEls = CARD_SPECS.map((spec, i) => {
+          const el = document.createElement('div');
+          el.className = 'card';
+          el.style.backgroundImage = `url('${spec.img}')`;
+          el.style.backgroundPosition = spec.pos;
+          el.style.zIndex = String(i + 1);
+          cardsEl.appendChild(el);
+          return el;
+        });
+
+        const curPoses = Array.from({ length: 12 }, () => [0, 0, 0, 1, 0]);
+        const tgtPoses = Array.from({ length: 12 }, () => [0, 0, 0, 1, 0]);
+        let posesInitialized = false;
+
+        function cardStep(R) {
+          const ratio = clamp((1.05 * cw) / (2 * R), -0.99, 0.99);
+          return 2 * Math.asin(ratio);
+        }
+
+        function getFanPose(i) {
+          if (i >= 6) return [W * 0.5, H * 1.4, 0, 1, 0];
+          const R = mobile ? W * 1.35 : (1250 * W) / 1440;
+          const st = cardStep(R);
+          const theta = (i - 2.5) * st;
+          const cx = mobile ? W * 0.5 : W * 0.55;
+          const cy = H * 0.86 + R;
+          const x = cx + R * Math.sin(theta) - (mobile ? 0 : W * 0.02);
+          const y = cy - R * Math.cos(theta) + (mobile ? cw * 0.2 : 0);
+          const rot = (theta * 180) / Math.PI;
+          return [x, y, rot, 1, 1];
+        }
+
+        const SCATTER_DESKTOP = [
+          [0.08, 0.46, -20],
+          [0.20, 0.86, -12],
+          [0.80, 0.84, 14],
+          [0.38, 1.04, -8],
+          [0.92, 0.42, 16],
+          [0.62, 1.04, 9]
+        ];
+        const SCATTER_MOBILE = [
+          [0.06, 0.65, -20],
+          [0.45, 0.72, 12],
+          [0.94, 0.65, 16],
+          [0.22, 0.95, -14],
+          [0.72, 0.96, 9],
+          [0.50, 1.30, 0]
+        ];
+
+        function getScatterPose(i) {
+          if (i >= 6) return [W * 0.5, H * 1.4, 0, 1, 0];
+          const src = mobile ? SCATTER_MOBILE[i] : SCATTER_DESKTOP[i];
+          const fx = src[0];
+          let fy = src[1];
+          if (H < 500 && fy < 0.1) fy += 0.08;
+          return [W * fx, H * fy, src[2], 1, 1];
+        }
+
+        function getPilePose(i) {
+          const x = W * 0.5 + ((i % 3) - 1) * cw * 0.08;
+          const y = H * 0.68 + (((i * 7) % 5) - 2) * cw * 0.04;
+          const sign = i % 2 === 0 ? 1 : -1;
+          const rot = sign * (4 + i * 1.3);
+          return [x, y, rot, 1, 1];
+        }
+
+        function getWheelPose(i, wheelProgress) {
+          const rotSlots = -3 * wheelProgress;
+          const mod = (((i + rotSlots) % 12) + 12) % 12;
+          const slot = mod - 5.5;
+          const R = mobile ? W * 1.2 : (900 * W) / 1440;
+          const st = cardStep(R);
+          const angle = slot * st;
+          const deg = (angle * 180) / Math.PI;
+          const cx = W * 0.5;
+          const cy = (mobile ? H * 0.78 : H * 0.84) + R;
+          const x = cx + R * Math.sin(angle);
+          const y = cy - R * Math.cos(angle);
+          const op = Math.abs(deg) < 62 ? 1 : 0;
+          return [x, y, deg, 1, op];
+        }
+
+        function lerpPose(a, b, t) {
+          return [
+            lerp(a[0], b[0], t),
+            lerp(a[1], b[1], t),
+            lerp(a[2], b[2], t),
+            lerp(a[3], b[3], t),
+            lerp(a[4], b[4], t)
+          ];
+        }
+
+        // ---------- Interactive Taekwondo Color Belt Selector ----------
+        const beltCards = Array.from(document.querySelectorAll('.belt-card'));
+        const processSubEl = document.getElementById('processSub');
+
+        for (const card of beltCards) {
+          card.addEventListener('click', () => {
+            for (const c of beltCards) c.classList.remove('is-active');
+            card.classList.add('is-active');
+            if (card.dataset.desc) {
+              processSubEl.textContent = card.dataset.desc;
+            }
+          });
+        }
+
+        // ---------- Build Manifesto Track ----------
+        const mTrackEl = document.getElementById('mTrack');
+        const mRevealItems = [];
+
+        function makeWordEl(text, isGrey) {
+          const span = document.createElement('span');
+          span.className = 'm-word' + (isGrey ? ' is-grey' : '');
+          for (let i = 0; i < text.length; i++) {
+            const ch = document.createElement('span');
+            ch.className = 'm-char';
+            ch.textContent = text[i];
+            ch.style.transitionDelay = `${i * 35}ms`;
+            span.appendChild(ch);
+          }
+          mRevealItems.push({ el: span, revealed: false });
+          return span;
+        }
+
+        function makePopEl(innerEl, rotDeg) {
+          innerEl.classList.add('m-pop');
+          innerEl.style.setProperty('--rot', `${rotDeg}deg`);
+          mRevealItems.push({ el: innerEl, revealed: false });
+          return innerEl;
+        }
+
+        function makeLabel(text, bg, isLarge, rotDeg, withDot) {
+          const el = document.createElement('span');
+          el.className = isLarge ? 'm-label-lg' : 'm-label-sm';
+          el.style.background = bg;
+          el.textContent = text;
+          if (withDot) {
+            const dot = document.createElement('span');
+            dot.className = 'm-dot';
+            el.appendChild(dot);
+          }
+          return makePopEl(el, rotDeg);
+        }
+
+        function makeTrinket(cls, widthEm, rotDeg) {
+          const el = document.createElement('span');
+          el.className = cls;
+          el.style.width = `${widthEm}em`;
+          return makePopEl(el, rotDeg);
+        }
+
+        function makeSparkle() {
+          const el = document.createElement('span');
+          el.className = 'm-sparkle';
+          el.innerHTML = `<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z" fill="currentColor"/></svg>`;
+          return makePopEl(el, 0);
+        }
+
+        // 1. Intro block
+        const intro = document.createElement('div');
+        intro.className = 'm-intro';
+        const row1 = document.createElement('div');
+        row1.className = 'm-intro-row';
+        row1.appendChild(makeWordEl('Training', true));
+        row1.appendChild(makeWordEl('strikers', false));
+
+        const row2 = document.createElement('div');
+        row2.className = 'm-intro-row';
+        row2.appendChild(makeWordEl('with', false));
+        row2.appendChild(makeWordEl('heart', false));
+        row2.appendChild(makeWordEl('&', false));
+        row2.appendChild(makeWordEl('discipline.', true));
+
+        const lbl1 = makeLabel('taekwondo academy', 'var(--sky2)', false, -6, false);
+        lbl1.style.top = '-0.95em';
+        lbl1.style.left = '0';
+
+        const lbl2 = makeLabel('pak & world strikers', 'var(--sand)', false, -4, false);
+        lbl2.style.top = '-1.1em';
+        lbl2.style.left = '3.6em';
+
+        const lbl3 = makeLabel('every belt earned', 'var(--ice)', false, 4, false);
+        lbl3.style.bottom = '-1em';
+        lbl3.style.left = '0.6em';
+
+        intro.appendChild(lbl1);
+        intro.appendChild(lbl2);
+        intro.appendChild(row1);
+        intro.appendChild(row2);
+        intro.appendChild(lbl3);
+        mTrackEl.appendChild(intro);
+
+        // 2. Conch shell
+        mTrackEl.appendChild(makeTrinket('m-conch', 1.25, -12));
+
+        // 3. Crafting
+        mTrackEl.appendChild(makeWordEl('Crafting', true));
+
+        // 4. Vertical stack
+        const stack = document.createElement('div');
+        stack.className = 'm-stack';
+        stack.appendChild(makeLabel('focus', 'var(--peach)', true, -8, true));
+        stack.appendChild(makeLabel('and precision', 'var(--lavender)', false, 6, false));
+        mTrackEl.appendChild(stack);
+
+        // 5. martial champions.
+        mTrackEl.appendChild(makeWordEl('martial', true));
+        mTrackEl.appendChild(makeWordEl('champions.', false));
+
+        // 6. Sparkle + pearl 0.8em
+        mTrackEl.appendChild(makeSparkle());
+        mTrackEl.appendChild(makeTrinket('m-pearl', 0.8, 0));
+
+        // 7. Every kick – is a
+        mTrackEl.appendChild(makeWordEl('Every', false));
+        mTrackEl.appendChild(makeWordEl('kick', false));
+        mTrackEl.appendChild(makeWordEl('–', true));
+        mTrackEl.appendChild(makeWordEl('is', true));
+        mTrackEl.appendChild(makeWordEl('a', true));
+
+        // 8. respect, conch 1.05em, pearl 0.5em, sparkle, courage
+        mTrackEl.appendChild(makeLabel('respect', 'var(--sky2)', true, -8, false));
+        mTrackEl.appendChild(makeTrinket('m-conch', 1.05, 10));
+        mTrackEl.appendChild(makeTrinket('m-pearl', 0.5, 0));
+        mTrackEl.appendChild(makeSparkle());
+        mTrackEl.appendChild(makeLabel('courage', 'var(--lavender)', true, 3, false));
+
+        // 9. and a, spirit, capsule 1.05em
+        mTrackEl.appendChild(makeWordEl('and', true));
+        mTrackEl.appendChild(makeWordEl('a', true));
+        mTrackEl.appendChild(makeLabel('spirit', 'var(--ice)', true, -10, false));
+        mTrackEl.appendChild(makeTrinket('m-capsule', 1.05, -8));
+
+        // 10. academy ... community. + 30vw spacer
+        const finalWords = [
+          ['academy', false],
+          ['that', false],
+          ['builds', false],
+          ['strength,', false],
+          ['balance,', false],
+          ['and', true],
+          ['confidence', false],
+          ['for', true],
+          ['life', true],
+          ['through', true],
+          ['form,', false],
+          ['focus,', false],
+          ['and', true],
+          ['community.', false]
+        ];
+        for (const [word, grey] of finalWords) {
+          mTrackEl.appendChild(makeWordEl(word, grey));
+        }
+
+        const spacer = document.createElement('div');
+        spacer.className = 'm-spacer';
+        mTrackEl.appendChild(spacer);
+
+        // ---------- Catmull-Rom Path for Paper Plane ----------
+        const PLANE_RAW_KNOTS = [
+          [0.33, -3, 73],
+          [0.45, 4, 71],
+          [0.60, 13, 65],
+          [0.70, 22, 55],
+          [0.80, 31, 44],
+          [0.87, 32.5, 47.5],
+          [0.93, 26, 48],
+          [1.00, 21.5, 45],
+          [1.07, 22.5, 51.5],
+          [1.15, 27, 52]
+        ];
+
+        function evalCatmullRom(knots, t) {
+          if (t <= knots[0][0]) return { x: knots[0][1], y: knots[0][2], vx: 1, vy: 0 };
+          const lastIdx = knots.length - 1;
+          if (t >= knots[lastIdx][0]) {
+            return {
+              x: knots[lastIdx][1],
+              y: knots[lastIdx][2],
+              vx: knots[lastIdx][1] - knots[lastIdx - 1][1],
+              vy: knots[lastIdx][2] - knots[lastIdx - 1][2]
+            };
+          }
+          let seg = 0;
+          for (let i = 0; i < lastIdx; i++) {
+            if (t >= knots[i][0] && t <= knots[i + 1][0]) {
+              seg = i;
+              break;
+            }
+          }
+          const p0 = knots[Math.max(0, seg - 1)];
+          const p1 = knots[seg];
+          const p2 = knots[seg + 1];
+          const p3 = knots[Math.min(lastIdx, seg + 2)];
+          const dt = p2[0] - p1[0] || 0.001;
+          const s = (t - p1[0]) / dt;
+          const s2 = s * s;
+          const s3 = s2 * s;
+
+          const cr = (v0, v1, v2, v3) =>
+            0.5 *
+            (2 * v1 +
+              (-v0 + v2) * s +
+              (2 * v0 - 5 * v1 + 4 * v2 - v3) * s2 +
+              (-v0 + 3 * v1 - 3 * v2 + v3) * s3);
+
+          const crDeriv = (v0, v1, v2, v3) =>
+            0.5 *
+            ((-v0 + v2) +
+              2 * (2 * v0 - 5 * v1 + 4 * v2 - v3) * s +
+              3 * (-v0 + 3 * v1 - 3 * v2 + v3) * s2);
+
+          return {
+            x: cr(p0[1], p1[1], p2[1], p3[1]),
+            y: cr(p0[2], p1[2], p2[2], p3[2]),
+            vx: crDeriv(p0[1], p1[1], p2[1], p3[1]),
+            vy: crDeriv(p0[2], p1[2], p2[2], p3[2])
+          };
+        }
+
+        // ---------- DOM Refs & Interactive Controls ----------
+        const storyEl = document.getElementById('story');
+        const manifestoEl = document.getElementById('manifesto');
+        const layersEl = document.getElementById('layers');
+        const heroEl = document.getElementById('hero');
+        const heroCornersEl = document.getElementById('heroCorners');
+        const cornerLogoLeftEl = document.getElementById('cornerLogoLeft');
+        const cornerLogoRightEl = document.getElementById('cornerLogoRight');
+        const headlineEl = document.getElementById('headline');
+        const heroCoachesEl = document.getElementById('heroCoaches');
+        const coachCards = Array.from(document.querySelectorAll('.coach-card'));
+        const heroCoachesLabelEl = document.getElementById('heroCoachesLabel');
+        const planeEl = document.getElementById('plane');
+        const logoLinkEl = document.getElementById('logoLink');
+        const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        const navCtaEl = document.getElementById('navCta');
+        const backTopBtnEl = document.getElementById('backTopBtn');
+        const processEl = document.getElementById('process');
+        const processWords = Array.from(document.querySelectorAll('.p-word'));
+        const beltStripEl = document.getElementById('beltStrip');
+        const processCtaEl = document.getElementById('processCta');
+        const skyEl = document.getElementById('sky');
+        const skyPlateEl = document.getElementById('skyPlate');
+        const skyVideoEl = document.getElementById('skyVideo');
+        const cameraEl = document.getElementById('camera');
+        const skyWords = Array.from(document.querySelectorAll('.s-word'));
+        const blackoutEl = document.getElementById('blackout');
+
+        // Video setup (skip when reduced motion is active)
+        let videoInitialized = false;
+        function syncVideoSource() {
+          if (!reducedMotion && !videoInitialized) {
+            videoInitialized = true;
+            skyVideoEl.src = SKY_VIDEO_URL;
+            skyVideoEl.playbackRate = 0.6;
+            skyVideoEl.addEventListener('playing', () => {
+              skyVideoEl.classList.add('is-playing');
+              skyVideoEl.playbackRate = 0.6;
+            });
+          } else if (reducedMotion && videoInitialized) {
+            skyVideoEl.pause();
+            skyVideoEl.removeAttribute('src');
+            skyVideoEl.load();
+            skyVideoEl.classList.remove('is-playing');
+            videoInitialized = false;
+          }
+        }
+
+        // Scroll State
+        let ty = window.scrollY;
+        let sy = window.scrollY;
+        let lastWheelTime = 0;
+
+        function jumpTo(targetY) {
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - H);
+          const clamped = clamp(targetY, 0, maxScroll);
+          ty = clamped;
+          lastWheelTime = performance.now();
+          window.scrollTo(0, clamped);
+          if (reducedMotion || !isFinePointer) {
+            sy = clamped;
+          }
+        }
+
+        logoLinkEl.addEventListener('click', (e) => {
+          e.preventDefault();
+          jumpTo(0);
+        });
+
+        for (const link of navLinks) {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const dest = link.dataset.jump;
+            const storyScrollable = Math.max(1, storyEl.offsetHeight - H);
+            if (dest === 'home') jumpTo(0);
+            else if (dest === 'process') jumpTo(storyEl.offsetTop + storyScrollable * 0.16);
+            else if (dest === 'product') jumpTo(storyEl.offsetTop + storyScrollable * 0.74);
+            else if (dest === 'manifesto') jumpTo(manifestoEl.offsetTop);
+            else if (dest === 'layers') jumpTo(layersEl.offsetTop);
+          });
+        }
+
+        backTopBtnEl.addEventListener('click', () => jumpTo(0));
+
+        function goToCollections() {
+          const storyScrollable = Math.max(1, storyEl.offsetHeight - H);
+          jumpTo(storyEl.offsetTop + storyScrollable * 0.45);
+        }
+        navCtaEl.addEventListener('click', goToCollections);
+        processCtaEl.addEventListener('click', goToCollections);
+
+        // Smooth wheel scrolling (desktop fine pointer only)
+        window.addEventListener(
+          'wheel',
+          (e) => {
+            if (reducedMotion || !isFinePointer) return;
+            e.preventDefault();
+            let dy = e.deltaY;
+            if (e.deltaMode === 1) dy *= 32;
+            else if (e.deltaMode === 2) dy *= H;
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - H);
+            ty = clamp(ty + dy * 0.75, 0, maxScroll);
+            lastWheelTime = performance.now();
+            window.scrollTo(0, ty);
+          },
+          { passive: false }
+        );
+
+        // ---------- Load & Animation State ----------
+        const loadT0 = performance.now();
+        let processRevealStart = null;
+        let skyWordsRevealStart = null;
+        let skyProg = 0;
+
+        // Card load schedule: order 5, 2, 0, 1, 3, 4
+        const CARD_LOAD_DELAYS = {
+          5: 0.53,
+          2: 0.60,
+          0: 0.63,
+          1: 0.70,
+          3: 0.80,
+          4: 0.86
+        };
+
+        let lastFrameTime = performance.now();
+
+        function updateNavActive(p, inManifesto, inLayers) {
+          let active = 'home';
+          if (inLayers) active = 'layers';
+          else if (inManifesto || p > 0.96) active = 'manifesto';
+          else if (p >= 0.62) active = 'product';
+          else if (p >= 0.06) active = 'process';
+
+          for (const link of navLinks) {
+            const j = link.dataset.jump;
+            const match =
+              (active === 'home' && j === 'home') ||
+              (active === 'process' && j === 'process') ||
+              (active === 'product' && j === 'product') ||
+              (active === 'manifesto' && j === 'manifesto') ||
+              (active === 'layers' && j === 'layers');
+            link.classList.toggle('is-current', match);
+          }
+        }
+
+        function tick(now) {
+          const dt = Math.min(64, Math.max(1, now - lastFrameTime));
+          lastFrameTime = now;
+          const tSec = (now - loadT0) / 1000;
+
+          // Scroll sync
+          if (reducedMotion || !isFinePointer) {
+            ty = window.scrollY;
+            sy = window.scrollY;
+          } else {
+            if (now - lastWheelTime > 250 && Math.abs(window.scrollY - ty) > 2) {
+              ty = window.scrollY;
+            }
+            const smoothK = 1 - Math.pow(1 - 0.06, dt / 16.67);
+            sy += (ty - sy) * smoothK;
+            if (Math.abs(ty - sy) < 0.15) sy = ty;
+          }
+
+          const storyTop = storyEl.offsetTop;
+          const storyScrollable = Math.max(1, storyEl.offsetHeight - H);
+          const p = clamp((sy - storyTop) / storyScrollable, 0, 1);
+
+          // Keep hero aligned to smoothed sy
+          if (!reducedMotion && isFinePointer) {
+            heroEl.style.transform = `translate3d(0, ${window.scrollY - sy}px, 0)`;
+          } else {
+            heroEl.style.transform = '';
+          }
+
+          // Dark nav toggle
+          const inManifesto = sy >= storyTop + storyScrollable * 0.985;
+          const inLayers = sy >= layersEl.offsetTop - H * 0.45;
+          document.body.classList.toggle('dark-nav', inManifesto);
+          updateNavActive(p, inManifesto, inLayers);
+
+          // ---------- 1. Nav Load Sequence ----------
+          if (reducedMotion) {
+            logoLinkEl.style.opacity = '1';
+            for (const link of navLinks) {
+              link.style.opacity = '1';
+              link.style.transform = 'translateY(0)';
+            }
+            navCtaEl.style.clipPath = 'none';
+          } else {
+            const logoP = eOutCubic((tSec - 0.15) / 0.20);
+            logoLinkEl.style.opacity = logoP.toFixed(4);
+
+            for (let i = 0; i < navLinks.length; i++) {
+              const lp = eOutCubic((tSec - (0.20 + i * 0.03)) / 0.22);
+              navLinks[i].style.opacity = lp.toFixed(4);
+              navLinks[i].style.transform = `translateY(${(1 - lp) * 6}px)`;
+            }
+
+            const ctaP = eOutCubic((tSec - 0.23) / 0.19);
+            const leftInset = (1 - ctaP) * 100;
+            navCtaEl.style.clipPath = `inset(0 0 0 ${leftInset.toFixed(2)}% round ${12 * n}px)`;
+          }
+
+          // ---------- 2. Hero Headline, Plane & Morph ----------
+          const headlineTop0 = 0.41 * H;
+          const hScreenTop = headlineTop0 - (sy - storyTop);
+          const fadeStart = navH + 1.9 * hfs;
+          const fadeEnd = navH + 0.55 * hfs;
+          const headlineScrollOp = reducedMotion
+            ? 1
+            : clamp((hScreenTop - fadeEnd) / Math.max(1, fadeStart - fadeEnd), 0, 1);
+          headlineEl.style.opacity = headlineScrollOp.toFixed(4);
+          heroCoachesEl.style.opacity = headlineScrollOp.toFixed(4);
+          heroCornersEl.style.opacity = headlineScrollOp.toFixed(4);
+
+          if (!reducedMotion) {
+            const cornerP = eOutCubic((tSec - 0.35) / 0.40);
+            const cornerT = `scale(${lerp(0.86, 1, cornerP).toFixed(4)})`;
+            cornerLogoLeftEl.style.opacity = cornerP.toFixed(4);
+            cornerLogoLeftEl.style.transform = cornerT;
+            cornerLogoRightEl.style.opacity = cornerP.toFixed(4);
+            cornerLogoRightEl.style.transform = cornerT;
+
+            for (let i = 0; i < coachCards.length; i++) {
+              const cp = eOutCubic((tSec - (0.92 + i * 0.07)) / 0.45);
+              coachCards[i].style.opacity = cp.toFixed(4);
+              coachCards[i].style.transform = `translateY(${((1 - cp) * 12).toFixed(2)}px) scale(${lerp(0.92, 1, cp).toFixed(4)})`;
+            }
+            const lblP = eOutCubic((tSec - 1.15) / 0.40);
+            heroCoachesLabelEl.style.opacity = lblP.toFixed(4);
+            heroCoachesLabelEl.style.transform = `translateY(${((1 - lblP) * 6).toFixed(2)}px)`;
+          }
+
+          if (reducedMotion) {
+            wordRowEl.style.transform = `translate3d(${(-cumW[HEADLINE_TEXT.length] / 2).toFixed(2)}px, -50%, 0)`;
+            for (const ch of charSpans) {
+              ch.style.opacity = '1';
+              ch.style.clipPath = 'none';
+            }
+            for (const icon of iconEls) {
+              icon.style.opacity = '0';
+            }
+            planeEl.style.opacity = '0';
+          } else {
+            const initialGroup = computeGroupLayout(0, 7);
+            const firstIconCenterX = W * 0.5 + initialGroup.iconsStart + ic * 0.5;
+            const firstIconCenterY = headlineTop0;
+
+            // Paper plane flight (0.33s -> 1.27s, fade 1.27s -> 1.33s)
+            if (tSec >= 0.33 && tSec <= 1.34) {
+              const knots = PLANE_RAW_KNOTS.map(([kt, xp, yp]) => [kt, (xp / 100) * W, (yp / 100) * H]);
+              knots.push([1.27, firstIconCenterX, firstIconCenterY]);
+
+              const pt = evalCatmullRom(knots, Math.min(tSec, 1.27));
+              const ang = (Math.atan2(pt.vy, pt.vx) * 180) / Math.PI + 18;
+              let planeScale = 1;
+              let planeOp = 1;
+              if (tSec < 0.37) {
+                planeOp = clamp((tSec - 0.33) / 0.04, 0, 1);
+              } else if (tSec >= 1.27) {
+                const fp = clamp((tSec - 1.27) / 0.06, 0, 1);
+                planeScale = lerp(1, 0.6, fp);
+                planeOp = 1 - fp;
+              }
+              planeEl.style.opacity = planeOp.toFixed(4);
+              planeEl.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) rotate(${ang.toFixed(2)}deg) scale(${planeScale.toFixed(4)})`;
+            } else {
+              planeEl.style.opacity = '0';
+            }
+
+            // Icon-to-letter morph (t >= 1.90)
+            const stepFloat = (tSec - 1.90) / MORPH_STEP;
+            const curStep = Math.floor(stepFloat);
+            const stepU = stepFloat - curStep;
+
+            let layout;
+            if (tSec < 1.90) {
+              layout = initialGroup;
+            } else if (curStep >= HEADLINE_TEXT.length) {
+              layout = computeGroupLayout(HEADLINE_TEXT.length, 0);
+            } else {
+              const prevShown = curStep;
+              const prevLeft = curStep === 0 ? 7 : iconsAfterStep[curStep - 1];
+              const nextShown = curStep + 1;
+              const nextLeft = iconsAfterStep[curStep];
+              const lA = computeGroupLayout(prevShown, prevLeft);
+              const lB = computeGroupLayout(nextShown, nextLeft);
+              const g = eGlide(stepU);
+              layout = {
+                groupLeft: lerp(lA.groupLeft, lB.groupLeft, g),
+                iconsStart: lerp(lA.iconsStart, lB.iconsStart, g),
+                firstActive: lerp(lA.firstActive, lB.firstActive, g),
+                stepX: lA.stepX
+              };
+            }
+
+            wordRowEl.style.transform = `translate3d(${layout.groupLeft.toFixed(2)}px, -50%, 0)`;
+
+            for (let c = 0; c < HEADLINE_TEXT.length; c++) {
+              const uc = clamp((tSec - (1.90 + c * MORPH_STEP)) / MORPH_STEP, 0, 1);
+              if (uc <= 0.32) {
+                charSpans[c].style.opacity = '0';
+                charSpans[c].style.clipPath = 'inset(0 100% 0 0)';
+              } else {
+                const cp = clamp((uc - 0.32) / 0.58, 0, 1);
+                charSpans[c].style.opacity = '1';
+                charSpans[c].style.clipPath = `inset(0 ${((1 - cp) * 100).toFixed(2)}% 0 0)`;
+              }
+            }
+
+            for (let k = 0; k < 7; k++) {
+              const icon = iconEls[k];
+              const cStep = iconConsumeStep[k];
+              const tConsumeStart = 1.90 + cStep * MORPH_STEP;
+              const tConsumeEnd = tConsumeStart + MORPH_STEP;
+
+              let popScale = 1;
+              let popOp = 0;
+              if (k === 0) {
+                if (tSec >= 1.27) {
+                  popOp = clamp((tSec - 1.27) / 0.06, 0, 1);
+                }
+              } else {
+                const j = k - 1;
+                const tPop = 1.27 + (0.03 + j * 0.07);
+                if (tSec >= tPop) {
+                  popScale = eBackOut((tSec - tPop) / 0.32, 1.15);
+                  popOp = clamp((tSec - tPop) / 0.12, 0, 1);
+                }
+              }
+
+              if (tSec < tConsumeStart) {
+                const ix = layout.iconsStart + (k - layout.firstActive) * layout.stepX;
+                icon.style.opacity = popOp.toFixed(4);
+                icon.style.filter = 'none';
+                icon.style.transform = `translate3d(${ix.toFixed(2)}px, 0, 0) scale(${popScale.toFixed(4)})`;
+              } else if (tSec < tConsumeEnd) {
+                const prevLeft = cStep === 0 ? 7 : iconsAfterStep[cStep - 1];
+                const lConsume = computeGroupLayout(cStep, prevLeft);
+                const ix = lConsume.iconsStart + (k - lConsume.firstActive) * lConsume.stepX;
+                const u = clamp((tSec - tConsumeStart) / MORPH_STEP, 0, 1);
+
+                let sx, syScale, rot, br, op;
+                if (u <= 0.45) {
+                  const k1 = u / 0.45;
+                  syScale = lerp(1, 0.16, k1);
+                  sx = lerp(1, 1.25, k1);
+                  rot = lerp(0, -28, k1);
+                  br = lerp(1, 0, k1);
+                  op = 1;
+                } else {
+                  const k2 = (u - 0.45) / 0.55;
+                  syScale = 0.16;
+                  sx = 1.25;
+                  rot = lerp(-28, -90, k2);
+                  br = 0;
+                  op = 1 - k2;
+                }
+                icon.style.opacity = op.toFixed(4);
+                icon.style.filter = `brightness(${br.toFixed(3)})`;
+                icon.style.transform = `translate3d(${ix.toFixed(2)}px, 0, 0) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(4)}, ${syScale.toFixed(4)})`;
+              } else {
+                icon.style.opacity = '0';
+              }
+            }
+          }
+
+          // ---------- 3. Process & Taekwondo Color Belts Block ----------
+          if (!reducedMotion) {
+            if (p < 0.05) {
+              processEl.style.opacity = '0';
+              processEl.style.visibility = 'hidden';
+              processRevealStart = null;
+              for (const w of processWords) {
+                w.style.opacity = '0';
+                w.style.transform = 'translateY(0.35em)';
+                w.style.filter = 'blur(6px)';
+              }
+              processSubEl.style.opacity = '0';
+              processSubEl.style.transform = 'translateY(8px)';
+              beltStripEl.style.opacity = '0';
+              beltStripEl.style.transform = 'translateY(10px)';
+              processCtaEl.style.opacity = '0';
+              processCtaEl.style.transform = 'translateY(8px)';
+            } else {
+              const pFade = clamp((p - 0.05) / 0.025, 0, 1);
+              processEl.style.opacity = pFade.toFixed(4);
+              processEl.style.visibility = 'visible';
+
+              if (p > 0.078 && processRevealStart === null) {
+                processRevealStart = now;
+              }
+              if (processRevealStart !== null) {
+                const pt = (now - processRevealStart) / 1000;
+                for (let i = 0; i < processWords.length; i++) {
+                  const wp = eOutCubic((pt - i * 0.11) / 0.55);
+                  processWords[i].style.opacity = wp.toFixed(4);
+                  processWords[i].style.transform = `translateY(${((1 - wp) * 0.35).toFixed(4)}em)`;
+                  processWords[i].style.filter = `blur(${((1 - wp) * 6).toFixed(2)}px)`;
+                }
+                const subP = eOutCubic((pt - 0.65) / 0.50);
+                processSubEl.style.opacity = subP.toFixed(4);
+                processSubEl.style.transform = `translateY(${((1 - subP) * 8).toFixed(2)}px)`;
+
+                const beltP = eOutCubic((pt - 0.78) / 0.55);
+                beltStripEl.style.opacity = beltP.toFixed(4);
+                beltStripEl.style.transform = `translateY(${((1 - beltP) * 10).toFixed(2)}px)`;
+
+                const ctaP = eOutCubic((pt - 0.92) / 0.50);
+                processCtaEl.style.opacity = ctaP.toFixed(4);
+                processCtaEl.style.transform = `translateY(${((1 - ctaP) * 8).toFixed(2)}px)`;
+              }
+            }
+          }
+
+          // ---------- 4. Cards Pose & Inertia ----------
+          for (let i = 0; i < 12; i++) {
+            let pose;
+            if (reducedMotion) {
+              pose = getFanPose(i);
+            } else if (p <= 0.004) {
+              pose = getFanPose(i);
+            } else if (p < 0.085) {
+              const t = eInOut((p - 0.004) / (0.085 - 0.004));
+              pose = lerpPose(getFanPose(i), getScatterPose(i), t);
+            } else if (p < 0.21) {
+              pose = getScatterPose(i);
+            } else if (p < 0.31) {
+              const t = eInOut((p - 0.21) / (0.31 - 0.21));
+              pose = lerpPose(getScatterPose(i), getPilePose(i), t);
+            } else if (p < 0.41) {
+              const t = eGlide((p - 0.31) / (0.41 - 0.31));
+              pose = lerpPose(getPilePose(i), getWheelPose(i, 0), t);
+            } else if (p < 0.57) {
+              const wp = eInOut((p - 0.41) / (0.57 - 0.41));
+              pose = getWheelPose(i, wp);
+            } else {
+              pose = getWheelPose(i, 1);
+            }
+
+            if (!reducedMotion && i < 6 && p <= 0.004) {
+              const delay = CARD_LOAD_DELAYS[i];
+              const lp = clamp((tSec - delay) / 0.70, 0, 1);
+              const e = eBackOut(lp, 1.15);
+              const startY = H + cw * 1.2;
+              const startRot = pose[2] + 8;
+              pose = [
+                pose[0],
+                lerp(startY, pose[1], e),
+                lerp(startRot, pose[2], e),
+                pose[3],
+                lp > 0 ? pose[4] : 0
+              ];
+            }
+
+            tgtPoses[i] = pose;
+
+            if (!posesInitialized || reducedMotion || p <= 0.004) {
+              curPoses[i] = [...pose];
+            } else {
+              const w = 0.055 + (i % 4) * 0.008;
+              const k = 1 - Math.pow(1 - w, dt / 16.67);
+              if (Math.abs(pose[0] - curPoses[i][0]) > W * 0.5 && pose[4] === 0 && curPoses[i][4] < 0.05) {
+                curPoses[i] = [...pose];
+              } else {
+                curPoses[i][0] += (pose[0] - curPoses[i][0]) * k;
+                curPoses[i][1] += (pose[1] - curPoses[i][1]) * k;
+                curPoses[i][2] += (pose[2] - curPoses[i][2]) * k;
+                curPoses[i][3] += (pose[3] - curPoses[i][3]) * k;
+                curPoses[i][4] += (pose[4] - curPoses[i][4]) * k;
+              }
+            }
+
+            const [cx, cy, crot, csc, cop] = curPoses[i];
+            const cardEl = cardEls[i];
+            if (reducedMotion) {
+              const fy = H * 0.1 + (cy - H * 0.86);
+              cardEl.style.opacity = cop.toFixed(4);
+              cardEl.style.transform = `translate3d(${cx.toFixed(2)}px, ${fy.toFixed(2)}px, 0) rotate(${crot.toFixed(2)}deg) scale(${csc.toFixed(4)})`;
+            } else {
+              cardEl.style.opacity = cop.toFixed(4);
+              cardEl.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) rotate(${crot.toFixed(2)}deg) scale(${csc.toFixed(4)})`;
+            }
+          }
+          posesInitialized = true;
+
+          let allCardsSettled = true;
+          for (let i = 0; i < 12; i++) {
+            const dx = Math.abs(curPoses[i][0] - tgtPoses[i][0]);
+            const dy = Math.abs(curPoses[i][1] - tgtPoses[i][1]);
+            const dr = Math.abs(curPoses[i][2] - tgtPoses[i][2]);
+            if (dx > 3 || dy > 3 || dr > 1) {
+              allCardsSettled = false;
+              break;
+            }
+          }
+
+          // ---------- 5. Sky Panel & Camera ----------
+          if (!reducedMotion) {
+            const wheelFinished = p >= 0.62;
+            const skyTarget = wheelFinished && allCardsSettled ? clamp((p - 0.62) / (0.74 - 0.62), 0, 1) : 0;
+            const skyK = 1 - Math.pow(1 - 0.09, dt / 16.67);
+            skyProg += (skyTarget - skyProg) * skyK;
+            if (Math.abs(skyTarget - skyProg) < 0.0005) skyProg = skyTarget;
+
+            if (skyProg <= 0.001) {
+              skyEl.style.visibility = 'hidden';
+              if (!skyVideoEl.paused) skyVideoEl.pause();
+              skyWordsRevealStart = null;
+              for (const sw of skyWords) {
+                sw.style.opacity = '0';
+                sw.style.transform = 'translateY(0.3em)';
+                sw.style.filter = 'blur(6px)';
+              }
+            } else {
+              skyEl.style.visibility = 'visible';
+              if (skyProg > 0.01 && skyVideoEl.paused && videoInitialized) {
+                skyVideoEl.playbackRate = 0.6;
+                skyVideoEl.play().catch(() => {});
+              }
+
+              const se = eInOut(skyProg);
+              const lr0 = mobile ? 29 : 41.5;
+              const t0 = mobile ? 36 : 28;
+              const b0 = mobile ? 48 : 52;
+              const lr = lerp(lr0, 0, se);
+              const topIn = lerp(t0, 0, se);
+              const botIn = lerp(b0, 0, se);
+              const rad = lerp(14, 0, se);
+              skyEl.style.clipPath = `inset(${topIn.toFixed(3)}% ${lr.toFixed(3)}% ${botIn.toFixed(3)}% ${lr.toFixed(3)}% round ${rad.toFixed(2)}px)`;
+
+              const bgScale = lerp(1.18, 1, se);
+              skyPlateEl.style.transform = `scale(${bgScale.toFixed(4)})`;
+              skyVideoEl.style.transform = `scale(${bgScale.toFixed(4)})`;
+
+              const growScale = lerp(0.5, 1, se);
+              let yawDeg = lerp(0, -10, se);
+              let bobY = 0;
+
+              if (p >= 0.74) {
+                const tYaw = clamp((p - 0.74) / (0.88 - 0.74), 0, 1);
+                yawDeg = lerp(-10, 10, eInOut(tYaw));
+                const bobEnv = clamp((p - 0.74) / 0.02, 0, 1) * clamp((0.89 - p) / 0.02, 0, 1);
+                bobY = Math.sin((now / 1000) * 1.6) * 6 * n * bobEnv;
+              }
+
+              const gate = clamp((skyProg - 0.90) / 0.10, 0, 1);
+              const rawQ = Math.pow(clamp((p - 0.88) / (0.97 - 0.88), 0, 1), 1.6);
+              const q = rawQ * gate;
+              const zoomScale = 1 + q * q * 28;
+              if (q > 0) {
+                yawDeg = lerp(yawDeg, 0, clamp(q * 2, 0, 1));
+              }
+
+              const totalCamScale = growScale * zoomScale;
+              cameraEl.style.transform = `translate(-50%, calc(-50% + ${bobY.toFixed(2)}px)) perspective(900px) rotateY(${yawDeg.toFixed(2)}deg) scale(${totalCamScale.toFixed(4)})`;
+
+              if (skyProg >= 0.99 && skyWordsRevealStart === null) {
+                skyWordsRevealStart = now;
+              } else if (skyProg < 0.85) {
+                skyWordsRevealStart = null;
+                for (const sw of skyWords) {
+                  sw.style.opacity = '0';
+                  sw.style.transform = 'translateY(0.3em)';
+                  sw.style.filter = 'blur(6px)';
+                }
+              }
+              if (skyWordsRevealStart !== null) {
+                const st = (now - skyWordsRevealStart) / 1000;
+                for (const sw of skyWords) {
+                  const delay = parseFloat(sw.dataset.delay || '0');
+                  const wp = eOutCubic((st - delay) / 0.6);
+                  sw.style.opacity = wp.toFixed(4);
+                  sw.style.transform = `translateY(${((1 - wp) * 0.3).toFixed(4)}em)`;
+                  sw.style.filter = `blur(${((1 - wp) * 6).toFixed(2)}px)`;
+                }
+              }
+
+              const blackoutOp = clamp((q - 0.45) / (0.85 - 0.45), 0, 1);
+              blackoutEl.style.opacity = blackoutOp.toFixed(4);
+            }
+          } else {
+            cameraEl.style.transform = 'translate(-50%, -50%)';
+          }
+
+          // ---------- 6. Manifesto Horizontal Track & Reveals ----------
+          if (!reducedMotion) {
+            const mTop = manifestoEl.offsetTop;
+            const mScrollable = Math.max(1, manifestoEl.offsetHeight - H);
+            const mp = clamp((sy - mTop) / mScrollable, 0, 1);
+            const startX = mobile ? W * 0.08 : W * 0.06;
+            const trackW = mTrackEl.scrollWidth;
+            const endX = Math.min(startX, -(trackW - W * 0.9));
+            const trackX = lerp(startX, endX, mp);
+            mTrackEl.style.transform = `translate3d(${trackX.toFixed(2)}px, -50%, 0)`;
+
+            const inReach = mTop - sy <= H * 1.2;
+            if (inReach) {
+              const threshold = W * (mobile ? 0.92 : 0.86);
+              for (const item of mRevealItems) {
+                if (!item.revealed) {
+                  const rect = item.el.getBoundingClientRect();
+                  if (rect.left <= threshold) {
+                    item.revealed = true;
+                    item.el.classList.add('is-revealed');
+                  }
+                }
+              }
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        // ---------- Init & Listeners ----------
+        function onResize() {
+          computeMetrics();
+          measureHeadlineChars();
+        }
+
+        reducedMotionQuery.addEventListener('change', (e) => {
+          reducedMotion = e.matches;
+          syncVideoSource();
+          onResize();
+        });
+
+        window.addEventListener('resize', onResize);
+
+        computeMetrics();
+        measureHeadlineChars();
+        syncVideoSource();
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            measureHeadlineChars();
+          });
+        }
+
+        requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>
